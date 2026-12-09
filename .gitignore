@@ -15,3 +15,5 @@
 Thumbs.db
 *.class
 out/
+# Saídas do VS Code Java
+sistemas-de-vendas/bin/

@@ -12,21 +12,41 @@ Os itens de menu representam a estrutura planejada; cadastro persistente, proces
 Java, Swing e AWT.
 
 ## Executar
-Com um JDK instalado, a partir da raiz do repositório:
+Com o JDK 21 instalado, a partir da raiz do repositório:
 
 ```sh
 cd sistemas-de-vendas
-javac -d out src/sistemaDeVendas/sistemasDeVendas.java
+javac -encoding UTF-8 -d out src/sistemaDeVendas/sistemasDeVendas.java
 java -cp out sistemaDeVendas.sistemasDeVendas
 ```
 
 ## Estrutura
 - `sistemas-de-vendas/src/sistemaDeVendas/`: interface principal.
-- `sistemas-de-vendas/src/teste/`: código de experimentação.
+- `sistemas-de-vendas/src/teste/`: código de experimentação preservado.
+- `sistemas-de-vendas/tests/`: teste automatizado de regressão da interface.
+- `.github/workflows/ci.yml`: compilação e verificações automatizadas.
+
+## Testes
+Na pasta `sistemas-de-vendas`, compile e execute:
+
+```sh
+javac -encoding UTF-8 -Xlint:all -d out src/sistemaDeVendas/sistemasDeVendas.java tests/sistemaDeVendas/MenuSmokeTest.java
+java -Djava.awt.headless=true -cp out sistemaDeVendas.MenuSmokeTest
+```
+
+Em ambiente com interface gráfica, execute `java -cp out sistemaDeVendas.MenuSmokeTest`. No Linux sem monitor, use `xvfb-run -a java -cp out sistemaDeVendas.MenuSmokeTest` com Xvfb instalado.
+
+O teste verifica os seis menus, seus 13 itens, títulos, ordem e contagens. Com display, também verifica abertura e propriedades da janela. A versão proposta foi validada localmente com OpenJDK 21: 26 verificações sem display e 32 com display virtual (as 26 de menu estão incluídas nas 32). Esses resultados não abrangem regras de negócio, banco de dados nem homologação comercial.
+
+## Organização da interface
+A inicialização da janela usa a Event Dispatch Thread do Swing. A criação da janela e dos menus está separada em métodos testáveis; a estrutura visual foi preservada. Os itens de menu ainda não possuem ações comerciais.
+
+## Artefatos compilados
+Compile a partir do fonte em `out/`. Os `.class` históricos em `bin/` continuam no repositório para preservar os arquivos existentes; não são referência para a versão proposta. Não versione novas saídas de compilação.
 
 ## Roadmap
 - Implementar ações dos menus e regras de negócio.
-- Adicionar persistência, validação e testes.
+- Adicionar persistência, validação e testes de regras de negócio.
 
 **Estado:** protótipo de portfólio, não um PDV homologado.
 
