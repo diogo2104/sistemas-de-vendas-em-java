@@ -1,5 +1,5 @@
 # Sistema de Vendas em Java
-
+ 
 **Resumo técnico:** Protótipo desktop Java Swing para estudo de interfaces comerciais.
 
 **Para revisão de código:** [Arquitetura](docs/architecture-overview.md) · [Segurança](SECURITY.md) · [Revisão em andamento](https://github.com/diogo2104/sistemas-de-vendas-em-java/pull/3) · [CI](https://github.com/diogo2104/sistemas-de-vendas-em-java/actions)
