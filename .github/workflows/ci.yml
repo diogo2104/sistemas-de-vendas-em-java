@@ -27,6 +27,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Compile Swing application
+      - name: Compile Swing application and regression tests
         working-directory: sistemas-de-vendas
-        run: javac -encoding UTF-8 -d out src/sistemaDeVendas/sistemasDeVendas.java
+        run: javac -encoding UTF-8 -Xlint:all -d out src/sistemaDeVendas/sistemasDeVendas.java tests/sistemaDeVendas/MenuSmokeTest.java
+      - name: Verify menu structure without display
+        working-directory: sistemas-de-vendas
+        run: java -Djava.awt.headless=true -cp out sistemaDeVendas.MenuSmokeTest
+      - name: Install virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth
+      - name: Verify Swing window with virtual display
+        working-directory: sistemas-de-vendas
+        run: xvfb-run -a java -cp out sistemaDeVendas.MenuSmokeTest
